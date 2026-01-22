@@ -1,0 +1,48 @@
+{
+  "policies": [
+    {
+      "id": "1",
+      "policyNumber": "LIFE-1001",
+      "policyHolderName": "Ravi Kumar",
+      "policyType": "Life",
+      "premiumAmount": 12000,
+      "coverageAmount": 500000,
+      "startDate": "2024-01-01",
+      "endDate": "2034-01-01",
+      "status": "Active"
+    },
+    {
+      "id": "2",
+      "policyNumber": "HLTH-2001",
+      "policyHolderName": "Anita Sharma",
+      "policyType": "Health",
+      "premiumAmount": 8000,
+      "coverageAmount": 300000,
+      "startDate": "2023-06-15",
+      "endDate": "2028-06-15",
+      "status": "Active"
+    },
+    {
+      "id": "3",
+      "policyNumber": "VEH-3001",
+      "policyHolderName": "Suresh Reddy",
+      "policyType": "Vehicle",
+      "premiumAmount": 5000,
+      "coverageAmount": 150000,
+      "startDate": "2022-03-10",
+      "endDate": "2025-03-10",
+      "status": "Expired"
+    },
+    {
+      "id": "ce30",
+      "policyNumber": "LIFE-1002",
+      "policyHolderName": "Sri Krishna Chaitanya",
+      "policyType": "Life",
+      "premiumAmount": 100000,
+      "coverageAmount": 50000,
+      "startDate": "2026-01-01",
+      "endDate": "2026-01-31",
+      "status": "Active"
+    }
+  ]
+}

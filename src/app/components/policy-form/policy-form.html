@@ -1,0 +1,101 @@
+<section class="policy-form-container" aria-labelledby="policy-form-heading">
+  <h2 id="policy-form-heading">{{ isEditMode() ? 'Edit Policy' : 'Add Policy' }}</h2>
+
+  <form [formGroup]="policyForm" (ngSubmit)="onSubmit()">
+
+    <!-- Policy Number -->
+    <div class="form-group">
+      <label for="policyNumber">Policy Number</label>
+      <input id="policyNumber" type="text" formControlName="policyNumber"
+             [attr.aria-describedby]="policyForm.get('policyNumber')?.touched && policyForm.get('policyNumber')?.invalid ? 'policyNumber-error' : null" />
+      @if (policyForm.get('policyNumber')?.touched && policyForm.get('policyNumber')?.invalid) {
+        <small id="policyNumber-error">Policy number is required (max 20 characters)</small>
+      }
+    </div>
+
+    <!-- Policy Holder -->
+    <div class="form-group">
+      <label for="policyHolderName">Policy Holder Name</label>
+      <input id="policyHolderName" type="text" formControlName="policyHolderName"
+             [attr.aria-describedby]="policyForm.get('policyHolderName')?.touched && policyForm.get('policyHolderName')?.invalid ? 'policyHolderName-error' : null" />
+      @if (policyForm.get('policyHolderName')?.touched && policyForm.get('policyHolderName')?.invalid) {
+        <small id="policyHolderName-error">Policy holder name is required</small>
+      }
+    </div>
+
+    <!-- Policy Type -->
+    <div class="form-group">
+      <label for="policyType">Policy Type</label>
+      <select id="policyType" formControlName="policyType"
+              [attr.aria-describedby]="policyForm.get('policyType')?.touched && policyForm.get('policyType')?.invalid ? 'policyType-error' : null">
+        <option value="">Select type</option>
+        <option value="Life">Life</option>
+        <option value="Health">Health</option>
+        <option value="Vehicle">Vehicle</option>
+      </select>
+      @if (policyForm.get('policyType')?.touched && policyForm.get('policyType')?.invalid) {
+        <small id="policyType-error">Policy type is required</small>
+      }
+    </div>
+
+    <!-- Premium Amount -->
+    <div class="form-group">
+      <label for="premiumAmount">Premium Amount</label>
+      <input id="premiumAmount" type="number" formControlName="premiumAmount"
+             [attr.aria-describedby]="policyForm.get('premiumAmount')?.touched && policyForm.get('premiumAmount')?.invalid ? 'premiumAmount-error' : null" />
+      @if (policyForm.get('premiumAmount')?.touched && policyForm.get('premiumAmount')?.invalid) {
+        <small id="premiumAmount-error">Premium must be 0 or greater</small>
+      }
+    </div>
+
+    <!-- Coverage Amount -->
+    <div class="form-group">
+      <label for="coverageAmount">Coverage Amount</label>
+      <input id="coverageAmount" type="number" formControlName="coverageAmount"
+             [attr.aria-describedby]="policyForm.get('coverageAmount')?.touched && policyForm.get('coverageAmount')?.invalid ? 'coverageAmount-error' : null" />
+      @if (policyForm.get('coverageAmount')?.touched && policyForm.get('coverageAmount')?.invalid) {
+        <small id="coverageAmount-error">Coverage must be 0 or greater</small>
+      }
+    </div>
+
+    <!-- Dates -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="startDate">Start Date</label>
+        <input id="startDate" type="date" formControlName="startDate" />
+      </div>
+
+      <div class="form-group">
+        <label for="endDate">End Date</label>
+        <input id="endDate" type="date" formControlName="endDate" />
+      </div>
+    </div>
+
+    @if (policyForm.errors?.['invalidDateRange'] && policyForm.touched) {
+      <small class="error" id="dateRange-error">End date must be after start date</small>
+    }
+
+    <!-- Status -->
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status"
+              [attr.aria-describedby]="policyForm.get('status')?.touched && policyForm.get('status')?.invalid ? 'status-error' : null">
+        <option value="">Select status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+      @if (policyForm.get('status')?.touched && policyForm.get('status')?.invalid) {
+        <small id="status-error">Status is required</small>
+      }
+    </div>
+
+    <!-- Buttons -->
+    <div class="actions">
+      <button type="submit" [disabled]="isloading()" aria-describedby="submit-button-desc">
+        {{ isEditMode() ? 'Update Policy' : 'Create Policy' }}
+      </button>
+      <button type="button" class="secondary" (click)="cancel()" aria-label="Cancel and go back">Cancel</button>
+    </div>
+
+  </form>
+</section>

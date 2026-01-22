@@ -1,0 +1,81 @@
+<section class="policy-detail-container" aria-labelledby="policy-detail-heading">
+
+  <!-- 🔄 Loading state -->
+  @if (isLoading()) {
+    <div class="loading">Loading policy details...</div>
+  }
+
+  <!-- ❌ Policy not found -->
+  @if (!isLoading() && !policy()) {
+    <div class="error">
+      Policy not found.
+      <br />
+      <a routerLink="/policies" class="back-link" aria-label="Back to policies">← Back to Policies</a>
+    </div>
+  }
+
+  <!-- ✅ Policy details -->
+  @if (!isLoading() && policy()) {
+    <div class="policy-card">
+      <h2 id="policy-detail-heading">Policy Details</h2>
+
+      <div class="detail-row">
+        <span class="label">Policy Number</span>
+        <span class="value">{{ policy()?.policyNumber }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Policy Holder</span>
+        <span class="value">{{ policy()?.policyHolderName }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Policy Type</span>
+        <span class="value">{{ policy()?.policyType }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Premium Amount</span>
+        <span class="value">₹ {{ policy()?.premiumAmount }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Coverage Amount</span>
+        <span class="value">₹ {{ policy()?.coverageAmount }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Start Date</span>
+        <span class="value">{{ policy()?.startDate }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">End Date</span>
+        <span class="value">{{ policy()?.endDate }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Status</span>
+        <span class="value status" [class.active]="policy()?.status === 'Active'"
+              [class.expired]="policy()?.status === 'Expired'">
+          {{ policy()?.status }}
+        </span>
+      </div>
+
+      <!-- 🔘 Action buttons -->
+      <div class="actions">
+        <a class="btn edit" [routerLink]="['/policies/edit', policy()?.id]" aria-label="Edit policy">
+          Edit
+        </a>
+
+        <button type="button" class="btn delete" (click)="deletePolicy()" [disabled]="deleting()" aria-label="Delete policy">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+
+        <a class="btn back" routerLink="/policies" aria-label="Back to policies">
+          Back
+        </a>
+      </div>
+    </div>
+  }
+</section>

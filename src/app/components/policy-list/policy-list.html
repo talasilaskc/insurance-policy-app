@@ -1,0 +1,53 @@
+<section class="policy-list-container" aria-labelledby="policy-list-heading">
+  <div class="header">
+    <h2 id="policy-list-heading">Insurance Policies</h2>
+    <button type="button" class="btn add" (click)="onAddPolicy()" aria-label="Add new policy">
+      + Add Policy
+    </button>
+  </div>
+
+  <!-- 🔄 Loading -->
+  @if (isLoading()) {
+    <div class="loading">Loading policies...</div>
+  }
+
+  @if (!isLoading() && policies().length === 0) {
+    <div class="empty">No policies found.</div>
+  }
+
+  @if (!isLoading() && policies().length > 0) {
+    <table class="policy-table">
+      <thead>
+        <tr>
+          <th>Policy #</th>
+          <th>Holder Name</th>
+          <th>Type</th>
+          <th>Premium</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (policy of policies(); track policy.policyNumber) {
+          <tr>
+            <td>{{ policy.policyNumber }}</td>
+            <td>{{ policy.policyHolderName }}</td>
+            <td>{{ policy.policyType }}</td>
+            <td>₹ {{ policy.premiumAmount }}</td>
+            <td>
+              <span class="status"
+                [class.active]="policy.status === 'Active'"
+                [class.expired]="policy.status === 'Expired'"
+                >{{ policy.status }}</span>
+            </td>
+            <td>
+              <button type="button" class="btn view" (click)="viewPolicyDetails(policy.id)" aria-label="View policy details">
+                View
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
